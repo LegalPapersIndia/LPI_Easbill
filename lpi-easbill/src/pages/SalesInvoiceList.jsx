@@ -124,16 +124,15 @@ export default function SalesInvoiceList() {
     fetchStats();
   }, []);
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Ye invoice delete karna hai? Stock wapas add ho jayega.")) return;
-    try {
-      await deleteSalesInvoice(id);
-      await fetchInvoices();
-      await fetchStats();
-    } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
-    }
-  };
+ const handleDelete = async (id) => {
+  try {
+    await deleteSalesInvoice(id);
+    await fetchInvoices();
+    await fetchStats();
+  } catch (err) {
+    setError(err.response?.data?.message || "Delete karne mein error aaya");
+  }
+};
 
   return (
     <DashboardLayout>

@@ -125,15 +125,14 @@ export default function PurchaseList() {
   }, []);
 
   const handleDelete = async (id) => {
-    if (!window.confirm("Ye purchase invoice delete karna hai? Stock wapas kam ho jayega.")) return;
-    try {
-      await deletePurchaseInvoice(id);
-      await fetchPurchases();
-      await fetchStats();
-    } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
-    }
-  };
+  try {
+    await deletePurchaseInvoice(id);
+    await fetchPurchases();
+    await fetchStats();
+  } catch (err) {
+    setError(err.response?.data?.message || "Delete karne mein error aaya");
+  }
+};
 
   return (
     <DashboardLayout>
