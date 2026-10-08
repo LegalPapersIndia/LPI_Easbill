@@ -1,18 +1,26 @@
-// import { businessSettings, stateCodeMap } from "../../data/dummyData";
 
-// export default function InvoicePrintTemplate({ invoice, party, lines, type = "sales" }) {
+
+
+// import { useBusiness } from "../../context/BusinessContext";
+// import { stateCodeMap } from "../../data/dummyData";
+
+// export default function StandardTemplate({ invoice, party, lines, type = "sales" }) {
+//   const { businessSettings } = useBusiness();
+//   if (!businessSettings) return null;
+
 //   const isSameState = party?.state === businessSettings.state;
 
 //   const subtotal = lines.reduce((sum, l) => sum + l.qty * l.rate, 0);
 //   const gstTotal = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
 //   const grandTotal = subtotal + gstTotal;
 
-//  const docTitle =
-//   type === "sales" ? "TAX INVOICE" :
-//   type === "purchase" ? "PURCHASE INVOICE" :
-//   type === "purchaseOrder" ? "PURCHASE ORDER" :
-//   "QUOTATION";
-// const partyLabel = (type === "purchase" || type === "purchaseOrder") ? "Bill From" : "Bill To";
+//   const docTitle =
+//     type === "sales" ? "TAX INVOICE" :
+//     type === "purchase" ? "PURCHASE INVOICE" :
+//     type === "purchaseOrder" ? "PURCHASE ORDER" :
+//     "QUOTATION";
+//   const partyLabel = (type === "purchase" || type === "purchaseOrder") ? "Bill From" : "Bill To";
+//   const docNumber = invoice.invoiceNo || invoice.purchaseNo || invoice.quotationNo || invoice.poNo;
 
 //   return (
 //     <div className="bg-white text-black max-w-3xl mx-auto p-8 print:p-0" style={{ fontFamily: "Arial, sans-serif" }}>
@@ -23,7 +31,7 @@
 //             <img src={businessSettings.logo} alt="Logo" className="w-14 h-14 object-contain" />
 //           ) : (
 //             <div className="w-14 h-14 bg-gray-100 flex items-center justify-center font-bold text-xl">
-//               {businessSettings.businessName.charAt(0)}
+//               {businessSettings.businessName?.charAt(0)}
 //             </div>
 //           )}
 //           <div>
@@ -37,7 +45,7 @@
 //         </div>
 //         <div className="text-right">
 //           <p className="text-xl font-bold tracking-wide">{docTitle}</p>
-//           <p className="text-xs text-gray-600 mt-1">No: <span className="font-semibold text-black">{invoice.invoiceNo}</span></p>
+//           <p className="text-xs text-gray-600 mt-1">No: <span className="font-semibold text-black">{docNumber}</span></p>
 //           <p className="text-xs text-gray-600">Date: <span className="font-semibold text-black">{new Date(invoice.date).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })}</span></p>
 //         </div>
 //       </div>
@@ -150,6 +158,7 @@
 
 
 
+
 import { useBusiness } from "../../context/BusinessContext";
 import { stateCodeMap } from "../../data/dummyData";
 
@@ -159,9 +168,15 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
 
   const isSameState = party?.state === businessSettings.state;
 
+  // ── TOTALS (backend ke same formula se match karta hai) ──
   const subtotal = lines.reduce((sum, l) => sum + l.qty * l.rate, 0);
-  const gstTotal = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
-  const grandTotal = subtotal + gstTotal;
+  const rawGst = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
+  const discount = Number(invoice.discount || 0);
+  const shipping = Number(invoice.shipping || 0);
+  const taxableAmount = subtotal - discount;
+  const gstScale = subtotal > 0 ? taxableAmount / subtotal : 1;
+  const gstTotal = rawGst * gstScale;
+  const grandTotal = taxableAmount + gstTotal + shipping;
 
   const docTitle =
     type === "sales" ? "TAX INVOICE" :
@@ -249,7 +264,24 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
       {/* Totals */}
       <div className="flex justify-end mb-4">
         <div className="w-64 text-xs space-y-1">
-          <div className="flex justify-between"><span>Subtotal</span><span>₹{subtotal.toLocaleString("en-IN")}</span></div>
+          <div className="flex justify-between">
+            <span>Subtotal</span>
+            <span>₹{subtotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+          </div>
+
+          {discount > 0 && (
+            <>
+              <div className="flex justify-between text-red-600">
+                <span>Discount</span>
+                <span>- ₹{discount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+              </div>
+              <div className="flex justify-between">
+                <span>Taxable Amount</span>
+                <span>₹{taxableAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+              </div>
+            </>
+          )}
+
           {isSameState ? (
             <>
               <div className="flex justify-between"><span>CGST</span><span>₹{(gstTotal / 2).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span></div>
@@ -258,8 +290,17 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
           ) : (
             <div className="flex justify-between"><span>IGST</span><span>₹{gstTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span></div>
           )}
+
+          {shipping > 0 && (
+            <div className="flex justify-between">
+              <span>Shipping</span>
+              <span>₹{shipping.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+            </div>
+          )}
+
           <div className="flex justify-between font-bold text-sm border-t border-black pt-1 mt-1">
-            <span>Total Amount</span><span>₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+            <span>Total Amount</span>
+            <span>₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
           </div>
         </div>
       </div>
