@@ -133,7 +133,7 @@ export default function PaymentPartySearch({ contactType, selectedParty, onSelec
       {showResults && (
         <div className="absolute z-10 w-full mt-1 bg-white border border-border rounded-lg shadow-lg max-h-52 overflow-y-auto">
           {filtered.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-ink-muted">Koi party nahi mili</p>
+            <p className="px-4 py-3 text-sm text-ink-muted">No party found</p>
           ) : (
             filtered.map((p) => (
               <button

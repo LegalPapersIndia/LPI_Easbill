@@ -95,7 +95,7 @@ export default function PendingInvoicesChecklist({ party, type, selectedInvoiceI
   if (pendingInvoices.length === 0) {
     return (
       <div className="bg-paper border border-border rounded-lg p-4 text-center text-sm text-ink-muted">
-        Is party ki koi pending invoice nahi hai.
+        There are no pending invoices for this party.
       </div>
     );
   }
@@ -103,7 +103,7 @@ export default function PendingInvoicesChecklist({ party, type, selectedInvoiceI
   return (
     <div className="border border-border rounded-lg overflow-hidden">
       <div className="bg-paper px-4 py-2 text-xs font-medium text-ink-muted border-b border-border">
-        Pending Invoices — Select karo jinke against payment aaya/gaya
+        Pending Invoices – Select the invoices against which payment has been received
       </div>
       {pendingInvoices.map((inv) => {
         const checked = selectedInvoiceIds.includes(inv._id);

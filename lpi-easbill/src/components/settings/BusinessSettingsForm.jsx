@@ -896,8 +896,7 @@ setForm({
           Bank Account Details
         </p>
         <p className="text-xs text-ink-muted mb-4">
-          Ye details invoices ke footer mein customer ko dikhengi, taaki wo
-          payment kar sake.
+          These details will appear in the footer of the invoices so that the customer can make a payment.
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
@@ -961,8 +960,7 @@ setForm({
         <div className="pt-4 border-t border-border">
           <p className="text-sm font-medium text-ink mb-1">Payment QR Code</p>
           <p className="text-xs text-ink-muted mb-3">
-            Apne UPI/bank app se QR code ka image upload karo — invoice pe "Scan
-            & Pay" ke saath dikhega.
+            Upload an image of the QR code from your UPI/bank app — it will appear on the invoice alongside "Scan & Pay."
           </p>
 
           {qrPreview ? (
@@ -1003,7 +1001,7 @@ setForm({
       <div className="bg-white border border-border rounded-xl p-4 sm:p-5">
         <p className="font-display font-semibold text-ink mb-1">Signature</p>
         <p className="text-xs text-ink-muted mb-4">
-          Ye signature invoices pe dikhega.
+          This signature will appear on the invoices.
         </p>
 
         {signaturePreview ? (

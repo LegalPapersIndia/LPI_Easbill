@@ -230,7 +230,9 @@ export default function PaymentsList() {
         </div>
       ) : payments.length === 0 ? (
         <div className="bg-white border border-border rounded-xl p-10 text-center">
-          <p className="text-ink-muted text-sm">Koi payment {type === "in" ? "in" : "out"} record nahi mila.</p>
+          <p className="text-ink-muted text-sm">
+  No {type === "in" ? "incoming" : "outgoing"} payment records found.
+</p>
         </div>
       ) : (
         <div className="bg-white border border-border rounded-xl overflow-hidden">
