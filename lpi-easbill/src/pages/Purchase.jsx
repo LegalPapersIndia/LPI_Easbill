@@ -41,7 +41,7 @@
 //     setLines((prev) => prev.map((l) => (l.id === id ? { ...l, ...updates } : l)));
 
 //   const handleSave = () => {
-//     if (!supplierId) return alert("Pehle supplier select karo");
+//     if (!supplierId) return alert("Please select a supplier first");
 //     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
 //     const purchasePayload = {
@@ -203,7 +203,7 @@ export default function Purchase() {
 
   const handleSave = async () => {
     setError("");
-    if (!supplierId) return alert("Pehle supplier select karo");
+    if (!supplierId) return alert("Please select a supplier first");
     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
     const validLines = lines

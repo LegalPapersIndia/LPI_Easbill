@@ -28,7 +28,7 @@ export default function AdminDashboard() {
         localStorage.removeItem("adminToken");
         navigate("/");
       } else {
-        setError("Data load karne mein error aaya");
+        setError("Failed to load data");
       }
     } finally {
       setLoading(false);
@@ -41,7 +41,7 @@ export default function AdminDashboard() {
 
   const handleDelete = async (id, name) => {
     const confirmDelete = window.confirm(
-      `Kya aap "${name}" ko permanently delete karna chahte hain? Ye action wapas nahi ho sakta.`
+      `Are you sure you want to permanently delete "${name}"? This action cannot be undone.`
     );
     if (!confirmDelete) return;
 
@@ -53,7 +53,7 @@ export default function AdminDashboard() {
         prev ? { ...prev, totalBusinesses: prev.totalBusinesses - 1 } : prev
       );
     } catch (err) {
-      alert(err.response?.data?.message || "Delete karne mein error aaya");
+      alert(err.response?.data?.message || "Failed to delete");
     } finally {
       setDeletingId(null);
     }

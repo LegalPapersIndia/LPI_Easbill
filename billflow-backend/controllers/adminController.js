@@ -93,7 +93,7 @@
 
 //     return res.status(200).json({
 //       success: true,
-//       message: "User aur unki business details delete ho gayi",
+//       message: "User and their business details deleted successfully",
 //     });
 //   } catch (error) {
 //     console.error("deleteUser error:", error);
@@ -239,7 +239,7 @@ export const deleteUser = async (req, res) => {
 
     return res.status(200).json({
       success: true,
-      message: "User aur unki business details delete ho gayi",
+      message: "User and their business details deleted successfully",
     });
   } catch (error) {
     console.error("deleteUser error:", error);

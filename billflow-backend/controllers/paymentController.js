@@ -20,7 +20,7 @@ export const getPendingInvoices = async (req, res) => {
     const { partyId, type } = req.query;
 
     if (!partyId || !type) {
-      return res.status(400).json({ success: false, message: "partyId aur type zaroori hain" });
+      return res.status(400).json({ success: false, message: "partyId and type are required" });
     }
 
     if (type === "in") {

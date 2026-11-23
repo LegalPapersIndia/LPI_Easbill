@@ -70,7 +70,7 @@
 //       onClose();
 //     } catch (err) {
 //       setError(
-//         err.response?.data?.message || "Customer add karne mein error aaya",
+//         err.response?.data?.message || "Failed to add the customer",
 //       );
 //     } finally {
 //       setSaving(false);
@@ -263,7 +263,7 @@ export default function QuickAddCustomerModal({
       onClose();
     } catch (err) {
       setError(
-        err.response?.data?.message || "Customer add karne mein error aaya",
+        err.response?.data?.message || "Failed to add the customer",
       );
     } finally {
       setSaving(false);

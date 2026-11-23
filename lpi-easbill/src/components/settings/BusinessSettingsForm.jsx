@@ -600,7 +600,7 @@ setForm({
     setError("");
 
     if (!form.businessName.trim()) {
-      setError("Business Name zaroori hai");
+      setError("Business name is required");
       return;
     }
 

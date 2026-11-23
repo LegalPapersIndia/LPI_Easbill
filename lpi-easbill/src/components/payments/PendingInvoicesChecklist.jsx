@@ -74,7 +74,7 @@ export default function PendingInvoicesChecklist({ party, type, selectedInvoiceI
         const { data } = await getPendingInvoices(party._id, type);
         setPendingInvoices(data.invoices);
       } catch (err) {
-        console.error("Pending invoices load karne mein error:", err);
+        console.error("Failed to load pending invoices:", err);
       } finally {
         setLoading(false);
       }

@@ -39,7 +39,7 @@
 //       await deletePayment(id);
 //       await fetchPayments();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Delete karne mein error aaya");
+//       setError(err.response?.data?.message || "Failed to delete");
 //     }
 //   };
 
@@ -177,7 +177,7 @@ export default function PaymentsList() {
       await deletePayment(id);
       await fetchPayments();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

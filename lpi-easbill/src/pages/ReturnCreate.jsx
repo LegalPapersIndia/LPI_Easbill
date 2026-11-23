@@ -44,7 +44,7 @@
 //     setLines((prev) => prev.map((l) => (l.id === id ? { ...l, ...updates } : l)));
 
 //   const handleSave = () => {
-//     if (!selectedInvoice) return alert(`Pehle ${type === "sales" ? "sales invoice" : "purchase invoice"} link karo`);
+//     if (!selectedInvoice) return alert(`Please link a ${type === "sales" ? "sales invoice" : "purchase invoice"} first`);
 //     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
 //     const payload = { returnNo, type, date, linkedInvoice: selectedInvoice, lines, subtotal, gstBreakup, grandTotal, refundAmount, paymentMode };
@@ -277,7 +277,7 @@
 //   };
 
 //   const handleSave = async () => {
-//     if (!selectedInvoice) return alert(`Pehle ${type === "sales" ? "sales invoice" : "purchase invoice"} link karo`);
+//     if (!selectedInvoice) return alert(`Please link a ${type === "sales" ? "sales invoice" : "purchase invoice"} first`);
 //     if (lines.every((l) => !l.name)) return alert("Add at least one item.");
 //     if (!party?._id) return alert("Party (customer/supplier) nahi mila is invoice mein");
 
@@ -522,7 +522,7 @@ export default function ReturnCreate() {
 
   const handleSave = async () => {
     setError("");
-    if (!selectedInvoice) return alert(`Pehle ${type === "sales" ? "sales invoice" : "purchase invoice"} link karo`);
+    if (!selectedInvoice) return alert(`Please link a ${type === "sales" ? "sales invoice" : "purchase invoice"} first`);
     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
     const validLines = lines

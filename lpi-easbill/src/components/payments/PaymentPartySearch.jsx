@@ -88,7 +88,7 @@ export default function PaymentPartySearch({ contactType, selectedParty, onSelec
         const { data } = await getContacts({ contactType });
         setParties(data.contacts);
       } catch (err) {
-        console.error("Parties load karne mein error:", err);
+        console.error("Failed to load parties:", err);
       }
     };
     fetchParties();

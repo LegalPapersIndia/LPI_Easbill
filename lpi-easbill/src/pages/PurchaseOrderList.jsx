@@ -40,7 +40,7 @@
 //       await deletePurchaseOrder(id);
 //       await fetchOrders();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Delete karne mein error aaya");
+//       setError(err.response?.data?.message || "Failed to delete");
 //     }
 //   };
 
@@ -175,7 +175,7 @@ export default function PurchaseOrderList() {
       await deletePurchaseOrder(id);
       await fetchOrders();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

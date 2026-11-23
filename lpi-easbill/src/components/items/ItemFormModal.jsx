@@ -43,7 +43,7 @@
 //     e.preventDefault();
 //     if (!form.name) {
 //       setActiveTab("basic");
-//       return alert("Item Name zaroori hai");
+//       return alert("Item name is required");
 //     }
 //     onSave({
 //       ...form,
@@ -172,7 +172,7 @@ export default function ItemFormModal({ open, onClose, onSave, editingItem, grou
     e.preventDefault();
     if (!form.name) {
       setActiveTab("basic");
-      return alert("Item Name zaroori hai");
+      return alert("Item name is required");
     }
     try {
       setSaving(true);

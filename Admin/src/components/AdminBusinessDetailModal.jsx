@@ -163,7 +163,7 @@ export default function AdminBusinessDetailModal({ user, onClose }) {
             </>
           ) : (
             <p className="text-sm text-[#64748B] text-center py-4">
-              Is user ne abhi tak Business Settings fill nahi ki hai.
+              This user has not filled in Business Settings yet.
             </p>
           )}
         </div>

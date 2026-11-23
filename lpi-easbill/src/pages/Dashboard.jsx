@@ -24,7 +24,7 @@ export default function Dashboard() {
         setDashboardData(dashboardRes.data);
         setRecentPurchases((purchasesRes.data.purchases || []).slice(0, 5));
       } catch (err) {
-        console.error("Dashboard data load karne mein error:", err);
+        console.error("Failed to load dashboard data:", err);
       } finally {
         setLoading(false);
       }

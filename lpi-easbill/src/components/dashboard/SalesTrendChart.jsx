@@ -67,7 +67,7 @@ export default function SalesTrendChart() {
         const { data } = await getSalesTrend(range);
         setSalesTrend(data.salesTrend || []);
       } catch (err) {
-        console.error("Sales trend load karne mein error:", err);
+        console.error("Failed to load sales trend:", err);
       } finally {
         setLoading(false);
       }

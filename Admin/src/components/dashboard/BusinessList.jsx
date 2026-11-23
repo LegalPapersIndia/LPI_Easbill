@@ -56,7 +56,7 @@
 //               ) : paginatedUsers.length === 0 ? (
 //                 <tr>
 //                   <td colSpan={7} className="py-8 text-center text-[#64748B]">
-//                     Koi registered business nahi mila.
+//                     No registered business found.
 //                   </td>
 //                 </tr>
 //               ) : (
@@ -246,7 +246,7 @@ export default function BusinessList({ users, loading, onRefresh, onView, onDele
               ) : paginatedUsers.length === 0 ? (
                 <tr>
                   <td colSpan={7} className="py-8 text-center text-[#64748B]">
-                    {search ? "Koi matching business nahi mila." : "Koi registered business nahi mila."}
+                    {search ? "No matching business found." : "No registered business found."}
                   </td>
                 </tr>
               ) : (

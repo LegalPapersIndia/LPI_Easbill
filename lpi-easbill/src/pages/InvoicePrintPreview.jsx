@@ -28,7 +28,7 @@
 //     return (
 //       <div className="h-screen overflow-y-auto flex items-center justify-center">
 //         <div className="text-center">
-//           <p className="text-ink-muted mb-4">Document nahi mila.</p>
+//           <p className="text-ink-muted mb-4">Document not found.</p>
 //           <button onClick={() => navigate(-1)} className="text-brand hover:underline">← Wapas jao</button>
 //         </div>
 //       </div>
@@ -135,7 +135,7 @@ export default function InvoicePrintPreview() {
     return (
       <div className="h-screen overflow-y-auto flex items-center justify-center">
         <div className="text-center">
-          <p className="text-ink-muted mb-4">{error || "Document nahi mila."}</p>
+          <p className="text-ink-muted mb-4">{error || "Document not found."}</p>
           <button onClick={() => navigate(-1)} className="text-brand hover:underline">← back </button>
         </div>
       </div>
@@ -147,7 +147,7 @@ export default function InvoicePrintPreview() {
   const docNumber = invoice.invoiceNo || invoice.purchaseNo || invoice.quotationNo || invoice.poNo;
 
   const handleShareWhatsApp = () => {
-    const message = `Hi ${party?.name || ""}, aapka document ${docNumber} ₹${invoice.grandTotal} ka ready hai.`;
+    const message = `Hi ${party?.name || ""}, your document ${docNumber} of ₹${invoice.grandTotal} is ready.`;
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank");
   };
 

@@ -40,7 +40,7 @@ export default function QuotationList() {
       await deleteQuotation(id);
       await fetchQuotations();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

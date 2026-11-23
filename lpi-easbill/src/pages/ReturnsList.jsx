@@ -41,7 +41,7 @@
 //       await deleteReturn(id);
 //       await fetchReturns();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Delete karne mein error aaya");
+//       setError(err.response?.data?.message || "Failed to delete");
 //     }
 //   };
 
@@ -128,7 +128,7 @@ export default function ReturnsList() {
       await deleteReturn(id);
       await fetchReturns();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

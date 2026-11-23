@@ -63,7 +63,7 @@
 //       const { data } = await getContactStats();
 //       setStats(data.stats);
 //     } catch (err) {
-//       console.error("Stats load karne mein error:", err);
+//       console.error("Failed to load stats:", err);
 //     }
 //   };
 
@@ -101,7 +101,7 @@
 //       await fetchContacts();
 //       await fetchStats();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Delete karne mein error aaya");
+//       setError(err.response?.data?.message || "Failed to delete");
 //     }
 //   };
 
@@ -231,7 +231,7 @@ export default function Contacts() {
       const { data } = await getContactStats();
       setStats(data.stats);
     } catch (err) {
-      console.error("Stats load karne mein error:", err);
+      console.error("Failed to load stats:", err);
     }
   };
 
@@ -268,7 +268,7 @@ export default function Contacts() {
       await fetchContacts();
       await fetchStats();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

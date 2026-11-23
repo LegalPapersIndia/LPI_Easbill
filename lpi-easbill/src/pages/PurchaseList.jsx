@@ -112,7 +112,7 @@ export default function PurchaseList() {
       const { data } = await getPurchaseInvoiceStats();
       setStats(data.stats);
     } catch (err) {
-      console.error("Stats load karne mein error:", err);
+      console.error("Failed to load stats:", err);
     }
   };
 
@@ -130,7 +130,7 @@ export default function PurchaseList() {
     await fetchPurchases();
     await fetchStats();
   } catch (err) {
-    setError(err.response?.data?.message || "Delete karne mein error aaya");
+    setError(err.response?.data?.message || "Failed to delete");
   }
 };
 

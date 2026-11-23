@@ -16,7 +16,7 @@ export const lookupGstin = async (req, res) => {
     if (!response.ok) {
       return res.status(response.status).json({
         success: false,
-        message: data.error || data.message || "GSTIN verify nahi ho paya",
+        message: data.error || data.message || "Unable to verify GSTIN",
       });
     }
 

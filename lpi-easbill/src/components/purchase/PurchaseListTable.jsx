@@ -124,7 +124,7 @@
 //       XLSX.utils.book_append_sheet(workbook, worksheet, "Purchase Invoices");
 //       XLSX.writeFile(workbook, "purchase-invoices-detailed.xlsx");
 //     } catch (err) {
-//       alert("Export karne mein error aaya");
+//       alert("Failed to export");
 //       console.error(err);
 //     } finally {
 //       setExporting(false);
@@ -193,7 +193,7 @@
 
 //       doc.save("purchase-invoices-detailed.pdf");
 //     } catch (err) {
-//       alert("Export karne mein error aaya");
+//       alert("Failed to export");
 //       console.error(err);
 //     } finally {
 //       setExporting(false);
@@ -463,7 +463,7 @@ export default function PurchaseListTable({ purchases, onDelete }) {
       XLSX.utils.book_append_sheet(workbook, worksheet, "Purchase Invoices");
       XLSX.writeFile(workbook, "purchase-invoices-detailed.xlsx");
     } catch (err) {
-      alert("Export karne mein error aaya");
+      alert("Failed to export");
       console.error(err);
     } finally {
       setExporting(false);
@@ -532,7 +532,7 @@ export default function PurchaseListTable({ purchases, onDelete }) {
 
       doc.save("purchase-invoices-detailed.pdf");
     } catch (err) {
-      alert("Export karne mein error aaya");
+      alert("Failed to export");
       console.error(err);
     } finally {
       setExporting(false);

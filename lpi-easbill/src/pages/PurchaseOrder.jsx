@@ -93,7 +93,7 @@ export default function PurchaseOrder() {
 
   const handleSave = async () => {
     setError("");
-    if (!supplierId) return alert("Pehle supplier select karo");
+    if (!supplierId) return alert("Please select a supplier first");
     if (lines.every((l) => !l.itemId))
       return alert("Add at least one item.");
 

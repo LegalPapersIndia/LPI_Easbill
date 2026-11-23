@@ -34,8 +34,8 @@
 //   };
 
 //   const handleSave = () => {
-//     if (!party) return alert("Pehle party select karo");
-//     if (!amount || Number(amount) <= 0) return alert("Amount enter karo");
+//     if (!party) return alert("Please select a party first");
+//     if (!amount || Number(amount) <= 0) return alert("Please enter an amount");
 
 //     const payload = {
 //       paymentNo, type, date, mode, party, amount: Number(amount), discount: Number(discount) || 0,
@@ -192,8 +192,8 @@ export default function PaymentCreate() {
 
   const handleSave = async () => {
     setError("");
-    if (!party) return alert("Pehle party select karo");
-    if (!amount || Number(amount) <= 0) return alert("Amount enter karo");
+    if (!party) return alert("Please select a party first");
+    if (!amount || Number(amount) <= 0) return alert("Please enter an amount");
 
     const payload = {
       type, date, partyId: party._id, amount: Number(amount),

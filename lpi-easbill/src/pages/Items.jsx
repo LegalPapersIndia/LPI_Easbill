@@ -52,7 +52,7 @@
 //       setGroups(groupsRes.data.groups.map((g) => g.name));
 //       setBrands(brandsRes.data.brands.map((b) => b.name));
 //     } catch (err) {
-//       console.error("Groups/Brands load karne mein error:", err);
+//       console.error("Failed to load groups/brands:", err);
 //     }
 //   };
 
@@ -82,7 +82,7 @@
 //       await createGroup(name);
 //       await fetchGroupsAndBrands();
 //     } catch (err) {
-//       console.error("Group add karne mein error:", err);
+//       console.error("Failed to add group:", err);
 //     }
 //   };
 
@@ -91,7 +91,7 @@
 //       await createBrand(name);
 //       await fetchGroupsAndBrands();
 //     } catch (err) {
-//       console.error("Brand add karne mein error:", err);
+//       console.error("Failed to add brand:", err);
 //     }
 //   };
 
@@ -106,7 +106,7 @@
 //       await deleteItem(id);
 //       await fetchItems();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Delete karne mein error aaya");
+//       setError(err.response?.data?.message || "Failed to delete");
 //     }
 //   };
 
@@ -216,7 +216,7 @@ export default function Items() {
       setGroups(groupsRes.data.groups.map((g) => g.name));
       setBrands(brandsRes.data.brands.map((b) => b.name));
     } catch (err) {
-      console.error("Groups/Brands load karne mein error:", err);
+      console.error("Failed to load groups/brands:", err);
     }
   };
 
@@ -246,7 +246,7 @@ export default function Items() {
       await createGroup(name);
       await fetchGroupsAndBrands();
     } catch (err) {
-      console.error("Group add karne mein error:", err);
+      console.error("Failed to add group:", err);
     }
   };
 
@@ -255,7 +255,7 @@ export default function Items() {
       await createBrand(name);
       await fetchGroupsAndBrands();
     } catch (err) {
-      console.error("Brand add karne mein error:", err);
+      console.error("Failed to add brand:", err);
     }
   };
 
@@ -269,7 +269,7 @@ export default function Items() {
       await deleteItem(id);
       await fetchItems();
     } catch (err) {
-      setError(err.response?.data?.message || "Delete karne mein error aaya");
+      setError(err.response?.data?.message || "Failed to delete");
     }
   };
 

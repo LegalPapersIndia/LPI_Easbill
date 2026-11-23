@@ -127,7 +127,7 @@
 //       XLSX.utils.book_append_sheet(workbook, worksheet, "Sales Invoices");
 //       XLSX.writeFile(workbook, "sales-invoices-detailed.xlsx");
 //     } catch (err) {
-//       alert("Export karne mein error aaya");
+//       alert("Failed to export");
 //       console.error(err);
 //     } finally {
 //       setExporting(false);
@@ -197,7 +197,7 @@
 
 //       doc.save("sales-invoices-detailed.pdf");
 //     } catch (err) {
-//       alert("Export karne mein error aaya");
+//       alert("Failed to export");
 //       console.error(err);
 //     } finally {
 //       setExporting(false);
@@ -472,7 +472,7 @@ export default function SalesInvoiceListTable({ invoices, onEdit, onDelete }) {
       XLSX.utils.book_append_sheet(workbook, worksheet, "Sales Invoices");
       XLSX.writeFile(workbook, "sales-invoices-detailed.xlsx");
     } catch (err) {
-      alert("Export karne mein error aaya");
+      alert("Failed to export");
       console.error(err);
     } finally {
       setExporting(false);
@@ -542,7 +542,7 @@ export default function SalesInvoiceListTable({ invoices, onEdit, onDelete }) {
 
       doc.save("sales-invoices-detailed.pdf");
     } catch (err) {
-      alert("Export karne mein error aaya");
+      alert("Failed to export");
       console.error(err);
     } finally {
       setExporting(false);

@@ -65,7 +65,7 @@
 //       <div>
 //         <label className="text-xs font-medium text-ink-muted">Description</label>
 //         <textarea value={form.description} onChange={(e) => onChange("description", e.target.value)}
-//           rows={3} placeholder="Item ke baare mein extra detail (optional)"
+//           rows={3} placeholder="Extra details about the item (optional)"
 //           className="w-full mt-1 border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-brand resize-none" />
 //       </div>
 //     </div>
@@ -147,7 +147,7 @@ export default function StockDetailsTab({ form, onChange, unitOptions }) {
       <div>
         <label className="text-xs font-medium text-ink-muted">Description</label>
         <textarea value={form.description} onChange={(e) => onChange("description", e.target.value)}
-          rows={3} placeholder={isService ? "Service ke baare mein detail (jaise: time lagega, kya included hai)" : "Item ke baare mein extra detail (optional)"}
+          rows={3} placeholder={isService ? "Details about the service (e.g. time required, what is included)" : "Extra details about the item (optional)"}
           className="w-full mt-1 border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-brand resize-none" />
       </div>
     </div>
