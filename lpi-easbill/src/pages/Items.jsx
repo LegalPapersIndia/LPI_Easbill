@@ -73,7 +73,7 @@
 //       }
 //       await fetchItems();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Item save karne mein error aaya");
+//       setError(err.response?.data?.message || "Item An error occurred while saving.");
 //     }
 //   };
 
@@ -120,7 +120,7 @@
 //       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
 //         <div>
 //           <h1 className="font-display font-semibold text-xl sm:text-2xl text-ink">Items</h1>
-//           <p className="text-sm text-ink-muted mt-1">Apne products/services yahan manage karo.</p>
+//           <p className="text-sm text-ink-muted mt-1">Manage your products/services here.</p>
 //         </div>
 //       </div>
 
@@ -237,7 +237,7 @@ export default function Items() {
       }
       await fetchItems();
     } catch (err) {
-      setError(err.response?.data?.message || "Item save karne mein error aaya");
+      setError(err.response?.data?.message || "Item An error occurred while saving.");
     }
   };
 
@@ -283,7 +283,7 @@ export default function Items() {
       <div className="mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
           <h1 className="font-display font-semibold text-xl sm:text-2xl text-ink">Items</h1>
-          <p className="text-sm text-ink-muted mt-1">Apne products/services yahan manage karo.</p>
+          <p className="text-sm text-ink-muted mt-1">Manage your products/services here.</p>
         </div>
       </div>
 

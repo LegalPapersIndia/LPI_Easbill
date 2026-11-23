@@ -205,7 +205,7 @@ export default function PaymentCreate() {
       await createPayment(payload);
       navigate("/payments");
     } catch (err) {
-      setError(err.response?.data?.message || "Payment save karne mein error aaya");
+      setError(err.response?.data?.message || "Payment An error occurred while saving.");
     } finally {
       setSaving(false);
     }

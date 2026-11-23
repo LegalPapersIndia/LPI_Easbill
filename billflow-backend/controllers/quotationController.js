@@ -4,7 +4,7 @@ import { getFinancialYear } from "../utils/financialYear.js";
 const generateQuotationNo = async (companyId) => {
   const fy = getFinancialYear();
   const count = await Quotation.countDocuments({ companyId });
-  return `QUO/${fy}/${String(count + 1).padStart(3, "0")}`;
+  return `PI/${fy}/${String(count + 1).padStart(3, "0")}`;
 };
 
 // ─────────────────────────────────────────

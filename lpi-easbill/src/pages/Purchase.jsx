@@ -42,7 +42,7 @@
 
 //   const handleSave = () => {
 //     if (!supplierId) return alert("Pehle supplier select karo");
-//     if (lines.every((l) => !l.itemId)) return alert("Kam se kam ek item add karo");
+//     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
 //     const purchasePayload = {
 //       purchaseNo, originalInvoiceNo, date, paymentTerms, supplierId, lines,
@@ -204,7 +204,7 @@ export default function Purchase() {
   const handleSave = async () => {
     setError("");
     if (!supplierId) return alert("Pehle supplier select karo");
-    if (lines.every((l) => !l.itemId)) return alert("Kam se kam ek item add karo");
+    if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
     const validLines = lines
       .filter((l) => l.itemId)
@@ -228,7 +228,7 @@ export default function Purchase() {
       await createPurchaseInvoice(payload);
       navigate("/purchase");
     } catch (err) {
-      setError(err.response?.data?.message || "Purchase save karne mein error aaya");
+      setError(err.response?.data?.message || "Purchase An error occurred while saving.");
     } finally {
       setSaving(false);
     }

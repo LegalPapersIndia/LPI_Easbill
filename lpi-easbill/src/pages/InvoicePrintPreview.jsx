@@ -115,7 +115,7 @@ export default function InvoicePrintPreview() {
         const { data } = await config.fetchFn(id);
         setInvoice(data[config.dataKey]);
       } catch (err) {
-        setError("Document load karne mein error aaya");
+        setError("An error occurred while loading the document.");
       } finally {
         setLoading(false);
       }

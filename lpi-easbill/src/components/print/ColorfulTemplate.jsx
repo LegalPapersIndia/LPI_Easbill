@@ -1,5 +1,4 @@
 
-
 // import { useBusiness } from "../../context/BusinessContext";
 // import { stateCodeMap } from "../../data/dummyData";
 // import { numberToWords } from "../../utils/numberToWords";
@@ -10,9 +9,16 @@
 
 //   const isSameState = party?.state === businessSettings.state;
 
+//   // ── TOTALS (backend ke same formula se match karta hai) ──
 //   const subtotal = lines.reduce((sum, l) => sum + l.qty * l.rate, 0);
-//   const gstTotal = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
-//   const grandTotal = subtotal + gstTotal;
+//   const rawGst = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
+//   const discount = Number(invoice.discount || 0);
+//   const shipping = Number(invoice.shipping || 0);
+//   const taxableAmount = subtotal - discount;
+//   const gstScale = subtotal > 0 ? taxableAmount / subtotal : 1;
+//   const gstTotal = rawGst * gstScale;
+//   const grandTotal = taxableAmount + gstTotal + shipping;
+
 //   const amountReceived = invoice.amountReceived ?? invoice.amountPaid ?? 0;
 //   const balance = grandTotal - amountReceived;
 
@@ -111,8 +117,18 @@
 
 //           {/* Right: Totals Box */}
 //           <div className="bg-paper rounded-xl p-4 text-sm space-y-1.5">
+//             {discount > 0 && (
+//               <>
+//                 <div className="flex justify-between text-gray-600">
+//                   <span>Subtotal</span><span>₹{subtotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//                 </div>
+//                 <div className="flex justify-between text-status-overdue">
+//                   <span>Discount</span><span>- ₹{discount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//                 </div>
+//               </>
+//             )}
 //             <div className="flex justify-between text-gray-600">
-//               <span>Taxable Amount</span><span>₹{subtotal.toLocaleString("en-IN")}</span>
+//               <span>Taxable Amount</span><span>₹{taxableAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
 //             </div>
 //             {isSameState ? (
 //               <>
@@ -122,16 +138,21 @@
 //             ) : (
 //               <div className="flex justify-between text-gray-600"><span>IGST</span><span>₹{gstTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span></div>
 //             )}
+//             {shipping > 0 && (
+//               <div className="flex justify-between text-gray-600">
+//                 <span>Shipping</span><span>₹{shipping.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//               </div>
+//             )}
 //             <div className="flex justify-between font-bold text-ink border-t border-gray-200 pt-1.5 mt-1.5">
-//               <span>Total Amount</span><span>₹{grandTotal.toLocaleString("en-IN")}</span>
+//               <span>Total Amount</span><span>₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
 //             </div>
 //             {type === "sales" && (
 //               <>
 //                 <div className="flex justify-between text-status-paid">
-//                   <span>Received Amount</span><span>₹{amountReceived.toLocaleString("en-IN")}</span>
+//                   <span>Received Amount</span><span>₹{amountReceived.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
 //                 </div>
 //                 <div className="flex justify-between font-semibold text-status-overdue">
-//                   <span>Balance</span><span>₹{balance.toLocaleString("en-IN")}</span>
+//                   <span>Balance</span><span>₹{balance.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
 //                 </div>
 //               </>
 //             )}
@@ -180,9 +201,11 @@
 
 
 
+
 import { useBusiness } from "../../context/BusinessContext";
 import { stateCodeMap } from "../../data/dummyData";
 import { numberToWords } from "../../utils/numberToWords";
+import { hasBankDetails, showsBankDetails } from "../../utils/printHelpers";
 
 export default function ColorfulTemplate({ invoice, party, lines, type = "sales" }) {
   const { businessSettings } = useBusiness();
@@ -207,9 +230,10 @@ export default function ColorfulTemplate({ invoice, party, lines, type = "sales"
     type === "sales" ? "TAX INVOICE" :
     type === "purchase" ? "PURCHASE INVOICE" :
     type === "purchaseOrder" ? "PURCHASE ORDER" :
-    "QUOTATION";
+    "PROFORMA INVOICE";
   const partyLabel = (type === "purchase" || type === "purchaseOrder") ? "Bill From" : "Bill To";
   const docNumber = invoice.invoiceNo || invoice.purchaseNo || invoice.quotationNo || invoice.poNo;
+  const termsText = (invoice.terms || "").trim();
 
   return (
     <div className="bg-white max-w-3xl mx-auto" style={{ fontFamily: "Poppins, Arial, sans-serif" }}>
@@ -245,7 +269,7 @@ export default function ColorfulTemplate({ invoice, party, lines, type = "sales"
           <div>
             <p className="text-xs font-semibold text-brand uppercase tracking-wide mb-1">{partyLabel}</p>
             <p className="font-semibold text-ink">{party?.name || "Cash Sale"}</p>
-            <p className="text-xs text-gray-500 mt-0.5">Mobile: {party?.mobile || businessSettings.phone}</p>
+            {party?.mobile && <p className="text-xs text-gray-500 mt-0.5">Mobile: {party.mobile}</p>}
             {party?.gstin && <p className="text-xs text-gray-500">GSTIN: {party.gstin}</p>}
           </div>
           <div className="text-right">
@@ -289,8 +313,12 @@ export default function ColorfulTemplate({ invoice, party, lines, type = "sales"
         <div className="grid grid-cols-2 gap-8">
           {/* Left: Terms + Amount in Words */}
           <div>
-            <p className="text-xs font-semibold text-brand uppercase tracking-wide mb-1.5">Terms & Conditions</p>
-            <p className="text-xs text-gray-500 whitespace-pre-line mb-4">{businessSettings.defaultTerms}</p>
+            {termsText && (
+              <>
+                <p className="text-xs font-semibold text-brand uppercase tracking-wide mb-1.5">Terms & Conditions</p>
+                <p className="text-xs text-gray-500 whitespace-pre-line mb-4">{termsText}</p>
+              </>
+            )}
 
             <p className="text-xs font-semibold text-brand uppercase tracking-wide mb-1">Total Amount (in words)</p>
             <p className="text-xs text-gray-700 italic">{numberToWords(grandTotal)}</p>
@@ -340,8 +368,8 @@ export default function ColorfulTemplate({ invoice, party, lines, type = "sales"
           </div>
         </div>
 
-        {/* Bank Details + QR (sales only) */}
-        {type === "sales" && (businessSettings.bankName || businessSettings.paymentQrCode) && (
+        {/* Bank Details + QR (sirf Sales Invoice + Proforma Invoice, jab filled ho) */}
+        {showsBankDetails(type) && hasBankDetails(businessSettings) && (
           <div className="flex justify-between items-start border-t border-gray-200 pt-4 mt-5 text-xs">
             <div>
               <p className="font-semibold text-brand uppercase tracking-wide mb-1">Bank Details</p>
@@ -349,6 +377,7 @@ export default function ColorfulTemplate({ invoice, party, lines, type = "sales"
               {businessSettings.bankName && <p>Bank: {businessSettings.bankName}</p>}
               {businessSettings.accountNumber && <p>A/C No: {businessSettings.accountNumber}</p>}
               {businessSettings.ifscCode && <p>IFSC: {businessSettings.ifscCode}</p>}
+              {businessSettings.branchName && <p>Branch: {businessSettings.branchName}</p>}
             </div>
             {businessSettings.paymentQrCode && (
               <div className="text-center">

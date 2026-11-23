@@ -1,6 +1,5 @@
 
 
-
 // import { useBusiness } from "../../context/BusinessContext";
 // import { stateCodeMap } from "../../data/dummyData";
 
@@ -10,9 +9,15 @@
 
 //   const isSameState = party?.state === businessSettings.state;
 
+//   // ── TOTALS (backend ke same formula se match karta hai) ──
 //   const subtotal = lines.reduce((sum, l) => sum + l.qty * l.rate, 0);
-//   const gstTotal = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
-//   const grandTotal = subtotal + gstTotal;
+//   const rawGst = lines.reduce((sum, l) => sum + (l.qty * l.rate * l.gstPercent) / 100, 0);
+//   const discount = Number(invoice.discount || 0);
+//   const shipping = Number(invoice.shipping || 0);
+//   const taxableAmount = subtotal - discount;
+//   const gstScale = subtotal > 0 ? taxableAmount / subtotal : 1;
+//   const gstTotal = rawGst * gstScale;
+//   const grandTotal = taxableAmount + gstTotal + shipping;
 
 //   const docTitle =
 //     type === "sales" ? "TAX INVOICE" :
@@ -100,7 +105,24 @@
 //       {/* Totals */}
 //       <div className="flex justify-end mb-4">
 //         <div className="w-64 text-xs space-y-1">
-//           <div className="flex justify-between"><span>Subtotal</span><span>₹{subtotal.toLocaleString("en-IN")}</span></div>
+//           <div className="flex justify-between">
+//             <span>Subtotal</span>
+//             <span>₹{subtotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//           </div>
+
+//           {discount > 0 && (
+//             <>
+//               <div className="flex justify-between text-red-600">
+//                 <span>Discount</span>
+//                 <span>- ₹{discount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//               </div>
+//               <div className="flex justify-between">
+//                 <span>Taxable Amount</span>
+//                 <span>₹{taxableAmount.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//               </div>
+//             </>
+//           )}
+
 //           {isSameState ? (
 //             <>
 //               <div className="flex justify-between"><span>CGST</span><span>₹{(gstTotal / 2).toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span></div>
@@ -109,8 +131,17 @@
 //           ) : (
 //             <div className="flex justify-between"><span>IGST</span><span>₹{gstTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span></div>
 //           )}
+
+//           {shipping > 0 && (
+//             <div className="flex justify-between">
+//               <span>Shipping</span>
+//               <span>₹{shipping.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//             </div>
+//           )}
+
 //           <div className="flex justify-between font-bold text-sm border-t border-black pt-1 mt-1">
-//             <span>Total Amount</span><span>₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
+//             <span>Total Amount</span>
+//             <span>₹{grandTotal.toLocaleString("en-IN", { maximumFractionDigits: 2 })}</span>
 //           </div>
 //         </div>
 //       </div>
@@ -161,6 +192,7 @@
 
 import { useBusiness } from "../../context/BusinessContext";
 import { stateCodeMap } from "../../data/dummyData";
+import { hasBankDetails, showsBankDetails } from "../../utils/printHelpers";
 
 export default function StandardTemplate({ invoice, party, lines, type = "sales" }) {
   const { businessSettings } = useBusiness();
@@ -182,9 +214,10 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
     type === "sales" ? "TAX INVOICE" :
     type === "purchase" ? "PURCHASE INVOICE" :
     type === "purchaseOrder" ? "PURCHASE ORDER" :
-    "QUOTATION";
+    "PROFORMA INVOICE";
   const partyLabel = (type === "purchase" || type === "purchaseOrder") ? "Bill From" : "Bill To";
   const docNumber = invoice.invoiceNo || invoice.purchaseNo || invoice.quotationNo || invoice.poNo;
+  const termsText = (invoice.terms || "").trim();
 
   return (
     <div className="bg-white text-black max-w-3xl mx-auto p-8 print:p-0" style={{ fontFamily: "Arial, sans-serif" }}>
@@ -305,8 +338,8 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
         </div>
       </div>
 
-      {/* Bank Details + QR (only for sales-type documents) */}
-      {type === "sales" && (businessSettings.bankName || businessSettings.paymentQrCode) && (
+      {/* Bank Details + QR (sirf Sales Invoice + Proforma Invoice, jab filled ho) */}
+      {showsBankDetails(type) && hasBankDetails(businessSettings) && (
         <div className="flex justify-between items-start border-t border-gray-300 pt-3 mb-4 text-xs">
           <div>
             <p className="font-bold mb-1">Bank Details</p>
@@ -314,6 +347,7 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
             {businessSettings.bankName && <p>Bank: {businessSettings.bankName}</p>}
             {businessSettings.accountNumber && <p>A/C No: {businessSettings.accountNumber}</p>}
             {businessSettings.ifscCode && <p>IFSC: {businessSettings.ifscCode}</p>}
+            {businessSettings.branchName && <p>Branch: {businessSettings.branchName}</p>}
           </div>
           {businessSettings.paymentQrCode && (
             <div className="text-center">
@@ -327,8 +361,12 @@ export default function StandardTemplate({ invoice, party, lines, type = "sales"
       {/* Terms + Signature */}
       <div className="flex justify-between items-end border-t border-gray-300 pt-3 text-xs">
         <div className="max-w-xs">
-          <p className="font-bold mb-1">Terms & Conditions</p>
-          <p className="text-gray-600 whitespace-pre-line">{businessSettings.defaultTerms}</p>
+          {termsText && (
+            <>
+              <p className="font-bold mb-1">Terms & Conditions</p>
+              <p className="text-gray-600 whitespace-pre-line">{termsText}</p>
+            </>
+          )}
         </div>
         <div className="text-center">
           {businessSettings.signature ? (

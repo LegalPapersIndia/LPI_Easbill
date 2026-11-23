@@ -55,8 +55,8 @@
 // //     setLines((prev) => prev.map((l) => (l.id === id ? { ...l, ...updates } : l)));
 
 // //   const handleSave = (status) => {
-// //     if (!customerId) return alert("Pehle customer select karo");
-// //     if (lines.every((l) => !l.itemId)) return alert("Kam se kam ek item add karo");
+// //     if (!customerId) return alert("First, select the customer.");
+// //     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
 // //     const invoicePayload = {
 // //       invoiceNo, date, paymentTerms, customerId, lines, subtotal, discount, shipping, gstBreakup, grandTotal,
@@ -234,8 +234,8 @@
 
 //   const handleSave = async (isDraft) => {
 //     setError("");
-//     if (!customerId) return alert("Pehle customer select karo");
-//     if (lines.every((l) => !l.itemId)) return alert("Kam se kam ek item add karo");
+//     if (!customerId) return alert("First, select the customer.");
+//     if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
 //     const validLines = lines
 //       .filter((l) => l.itemId)
@@ -260,7 +260,7 @@
 //       await createSalesInvoice(payload);
 //       navigate("/sales-invoice");
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Invoice save karne mein error aaya");
+//       setError(err.response?.data?.message || "Invoice An error occurred while saving.");
 //     } finally {
 //       setSaving(false);
 //     }
@@ -466,8 +466,8 @@ export default function SalesInvoice() {
 
   const handleSave = async (isDraft) => {
     setError("");
-    if (!customerId) return alert("Pehle customer select karo");
-    if (lines.every((l) => !l.itemId)) return alert("Kam se kam ek item add karo");
+    if (!customerId) return alert("First, select the customer.");
+    if (lines.every((l) => !l.itemId)) return alert("Add at least one item.");
 
     const validLines = lines
       .filter((l) => l.itemId)
@@ -492,7 +492,7 @@ export default function SalesInvoice() {
       await createSalesInvoice(payload);
       navigate("/sales-invoice");
     } catch (err) {
-      setError(err.response?.data?.message || "Invoice save karne mein error aaya");
+      setError(err.response?.data?.message || "Invoice An error occurred while saving.");
     } finally {
       setSaving(false);
     }

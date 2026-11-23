@@ -4,7 +4,7 @@ const features = [
   {
     icon: FileText,
     title: "Instant Invoicing",
-    desc: "Create GST-ready invoices and quotations in seconds, from any device.",
+    desc: "Create GST-ready invoices and proforma invoices in seconds, from any device.",
     bg: "bg-[#EFF6FF]",
     border: "border-[#DBEAFE]",
     iconColor: "text-[#1D4ED8]",

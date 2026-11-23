@@ -13,7 +13,7 @@ const navItems = [
     label: "Sales", icon: FileText, key: "sales",
     children: [
       { label: "Sales Invoice", path: "/sales-invoice" },
-      { label: "Quotation", path: "/quotation" },
+      { label: "Proforma Invoice", path: "/quotation" },
     ],
   },
   {

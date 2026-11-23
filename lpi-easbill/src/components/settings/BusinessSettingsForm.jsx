@@ -628,7 +628,7 @@ setForm({
         alert("Business Settings update ho gaye!");
       }
     } catch (err) {
-      setError(err.response?.data?.message || "Save karne mein error aaya");
+      setError(err.response?.data?.message || "An error occurred while saving.");
     } finally {
       setSaving(false);
     }

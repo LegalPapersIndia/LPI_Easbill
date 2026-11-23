@@ -95,7 +95,7 @@ export default function PurchaseOrder() {
     setError("");
     if (!supplierId) return alert("Pehle supplier select karo");
     if (lines.every((l) => !l.itemId))
-      return alert("Kam se kam ek item add karo");
+      return alert("Add at least one item.");
 
     const validLines = lines
       .filter((l) => l.itemId)
@@ -125,7 +125,7 @@ export default function PurchaseOrder() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-          "Purchase Order save karne mein error aaya",
+          "Purchase Order An error occurred while saving.",
       );
     } finally {
       setSaving(false);

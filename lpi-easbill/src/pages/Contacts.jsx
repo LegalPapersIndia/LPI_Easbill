@@ -85,7 +85,7 @@
 //       await fetchContacts();
 //       await fetchStats();
 //     } catch (err) {
-//       setError(err.response?.data?.message || "Contact save karne mein error aaya");
+//       setError(err.response?.data?.message || "Contact An error occurred while saving.");
 //     }
 //   };
 
@@ -253,7 +253,7 @@ export default function Contacts() {
       await fetchContacts();
       await fetchStats();
     } catch (err) {
-      setError(err.response?.data?.message || "Contact save karne mein error aaya");
+      setError(err.response?.data?.message || "Contact An error occurred while saving.");
     }
   };
 
