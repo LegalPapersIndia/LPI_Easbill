@@ -317,7 +317,7 @@ export default function Hero() {
 
           <img
             src={dashboardPreview}
-            alt="BillFlow dashboard showing sales trend, stats, and low stock alerts"
+            alt="EasriseBill dashboard showing sales trend, stats, and low stock alerts"
             className="relative z-10 w-full max-w-xl h-auto drop-shadow-2xl"
           />
 

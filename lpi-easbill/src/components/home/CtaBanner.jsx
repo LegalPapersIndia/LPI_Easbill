@@ -188,7 +188,7 @@ export default function CtaBanner() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-blue-100 max-w-2xl mx-auto mb-6 text-sm md:text-base"
           >
-            Join businesses using BillFlow to stay organized, GST-ready, and
+            Join businesses using EasriseBill to stay organized, GST-ready, and
             get paid faster.
           </motion.p>
 

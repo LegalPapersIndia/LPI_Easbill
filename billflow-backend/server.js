@@ -99,7 +99,7 @@ app.use("/api/admin", adminRoutes);
 app.use("/api/gst", gstRoutes);
 
 app.get("/", (req, res) => {
-  res.send("BillFlow API is running...");
+  res.send("EasriseBill API is running...");
 });
 
 const PORT = process.env.PORT || 5000;

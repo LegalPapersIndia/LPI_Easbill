@@ -10,7 +10,7 @@ export default function Navbar() {
             <Receipt className="w-5 h-5 text-white" />
           </div>
           <span className="text-lg font-bold text-[#0F172A] tracking-tight">
-            BillFlow
+            EasriseBill
           </span>
         </Link>
         <div className="flex items-center gap-1">

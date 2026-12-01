@@ -34,7 +34,7 @@ export default function Contact() {
     setLoading(true);
     setStatus("");
 
-    const text = `New inquiry from BillFlow website:%0A%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}%0AMessage: ${formData.message}`;
+    const text = `New inquiry from EasriseBill website:%0A%0AName: ${formData.name}%0AEmail: ${formData.email}%0APhone: ${formData.phone}%0AMessage: ${formData.message}`;
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
 
     setTimeout(() => {

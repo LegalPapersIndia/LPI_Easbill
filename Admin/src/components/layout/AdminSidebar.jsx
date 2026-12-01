@@ -28,7 +28,7 @@ export default function AdminSidebar({ open, onClose }) {
               <ShieldCheck className="w-5 h-5 text-white" />
             </div>
             <div>
-              <p className="font-semibold text-[#0F172A] leading-tight text-sm">BillFlow</p>
+              <p className="font-semibold text-[#0F172A] leading-tight text-sm">EasriseBill</p>
               <p className="text-[11px] text-[#9A3412]">Admin Panel</p>
             </div>
           </div>
@@ -61,7 +61,7 @@ export default function AdminSidebar({ open, onClose }) {
         </nav>
 
         <div className="px-5 py-4 border-t border-[#FDBA74]/40">
-          <p className="text-[11px] text-[#9A3412]">BillFlow Admin · v1.0</p>
+          <p className="text-[11px] text-[#9A3412]">EasriseBill Admin · v1.0</p>
         </div>
       </aside>
     </>

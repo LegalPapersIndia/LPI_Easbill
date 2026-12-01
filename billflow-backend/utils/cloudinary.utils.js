@@ -6,7 +6,7 @@ import streamifier from "streamifier";
 // ─────────────────────────────────────────
 // UPLOAD — buffer ko Cloudinary pe bhejo
 // ─────────────────────────────────────────
-export const uploadToCloudinary = (fileBuffer, folder = "billflow") => {
+export const uploadToCloudinary = (fileBuffer, folder = "EasriseBill") => {
   return new Promise((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
       {

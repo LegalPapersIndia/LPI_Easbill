@@ -31,7 +31,7 @@ export default function AboutHero() {
           className="inline-flex items-center gap-1.5 bg-white/80 backdrop-blur-sm text-[#1D4ED8] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#1D4ED8]/15 shadow-sm mb-5"
         >
           <Sparkles className="w-3.5 h-3.5" />
-          About BillFlow
+          About EasriseBill
         </motion.div>
 
         <motion.h1
@@ -53,7 +53,7 @@ export default function AboutHero() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="text-[#64748B] text-sm sm:text-base max-w-2xl mx-auto mb-10"
         >
-          BillFlow is built by Legal Papers India to solve a problem we kept
+          EasriseBill is built by Legal Papers India to solve a problem we kept
           seeing up close: small and mid-sized businesses spending more time
           fighting spreadsheets and GST math than actually running their
           business.

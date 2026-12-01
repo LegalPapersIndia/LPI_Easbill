@@ -51,7 +51,7 @@ export default function Sidebar({ open, onClose }) {
         ${open ? "translate-x-0" : "-translate-x-full"} lg:translate-x-0 flex flex-col`}
       >
         <div className="flex items-center justify-between px-5 h-16 border-b border-sidebar-hover shrink-0">
-          <span className="font-display font-semibold text-lg text-white">BillFlow</span>
+          <span className="font-display font-semibold text-lg text-white">EasriseBill</span>
           <button onClick={onClose} className="lg:hidden text-white/60">
             <X size={20} />
           </button>

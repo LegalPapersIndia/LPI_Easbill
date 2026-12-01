@@ -4,23 +4,23 @@ import { HelpCircle, Plus } from "lucide-react";
 
 const faqs = [
   {
-    q: "Is my business data safe with BillFlow?",
+    q: "Is my business data safe with EasriseBill?",
     a: "Yes. Your data is stored securely on the cloud and is only accessible to your business account — no one else can view your invoices, contacts, or stock data.",
   },
   {
     q: "Do I need any accounting knowledge to use this?",
-    a: "No. BillFlow is built so any business owner can start billing without training. GST calculations, invoice numbering, and stock updates all happen automatically.",
+    a: "No. EasriseBill is built so any business owner can start billing without training. GST calculations, invoice numbering, and stock updates all happen automatically.",
   },
   {
-    q: "Can I use BillFlow on my phone?",
-    a: "Yes. BillFlow works on mobile, tablet, and desktop — you can create invoices, check payments, and manage stock from any device with a browser.",
+    q: "Can I use EasriseBill on my phone?",
+    a: "Yes. EasriseBill works on mobile, tablet, and desktop — you can create invoices, check payments, and manage stock from any device with a browser.",
   },
   {
-    q: "What if I stop using BillFlow — do I lose my data?",
+    q: "What if I stop using EasriseBill — do I lose my data?",
     a: "Your invoices, contacts, and reports remain accessible as long as your account is active. You can also export your data whenever you need to.",
   },
   {
-    q: "Does BillFlow support multiple users in my team?",
+    q: "Does EasriseBill support multiple users in my team?",
     a: "Yes. You can add team members with different roles — Admin, Accountant, or Sales Staff — so everyone only sees what they need to.",
   },
 ];

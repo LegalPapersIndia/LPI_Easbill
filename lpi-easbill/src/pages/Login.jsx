@@ -181,7 +181,7 @@ export default function Login() {
           <div className="w-12 h-12 rounded-xl bg-[#1D4ED8] flex items-center justify-center mb-3">
             <Receipt className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-xl font-bold text-[#0F172A] font-display">BillFlow</h1>
+          <h1 className="text-xl font-bold text-[#0F172A] font-display">EasriseBill</h1>
         </div>
 
         <h2 className="text-lg font-semibold text-[#0F172A] mb-1">Welcome back</h2>

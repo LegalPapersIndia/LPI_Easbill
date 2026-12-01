@@ -353,7 +353,7 @@ export const registerUser = async (req, res) => {
 
     return res.status(201).json({
       success: true,
-      message: "Registration successful! Welcome to BillFlow",
+      message: "Registration successful! Welcome to EasriseBill",
       token,
       user,
       // ── Naya registered user ka business setup abhi khali hai ──

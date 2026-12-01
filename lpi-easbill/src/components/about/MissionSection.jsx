@@ -25,7 +25,7 @@ export default function MissionSection() {
       >
         <div className="inline-flex items-center gap-1.5 bg-[#EFF6FF] text-[#1D4ED8] text-xs font-semibold px-3 py-1.5 rounded-full border border-[#1D4ED8]/10 mb-4">
           <Receipt className="w-3.5 h-3.5" />
-          Why we built BillFlow
+          Why we built EasriseBill
         </div>
         <h2 className="text-2xl sm:text-3xl font-bold text-[#0F172A] tracking-tight">
           We kept seeing the same problem.
@@ -73,7 +73,7 @@ export default function MissionSection() {
         >
           <div className="blob-anim absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl pointer-events-none" />
           <p className="relative text-xs font-semibold text-blue-200 uppercase tracking-wide mb-5">
-            With BillFlow
+            With EasriseBill
           </p>
           <ul className="relative space-y-4">
             {newWay.map((item) => (
