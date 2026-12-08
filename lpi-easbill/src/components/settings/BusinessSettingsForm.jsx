@@ -625,7 +625,7 @@ setForm({
         navigate("/dashboard");
       } else {
         await updateBusinessSettings(formData);
-        alert("Business Settings update ho gaye!");
+        alert("Business settings have been updated!");
       }
     } catch (err) {
       setError(err.response?.data?.message || "An error occurred while saving.");
